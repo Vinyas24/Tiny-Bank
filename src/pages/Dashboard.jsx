@@ -294,7 +294,7 @@ const Dashboard = () => {
 
                 <div className="sidebar-actions">
                     <h4 className="sidebar-section-title">Quick Actions</h4>
-                    <button className="sidebar-action-btn" onClick={() => window.open('https://quick-code-six.vercel.app/', '_blank')}>💬 Chat with AI</button>
+                    <button className="sidebar-action-btn ai-btn" onClick={() => window.open('https://quick-code-six.vercel.app/', '_self')}>💬 Chat with AI</button>
                     <button className="sidebar-action-btn">🔄 Transfer Funds</button>
                     <button className="sidebar-action-btn">📥 Deposit Check</button>
                     <button className="sidebar-action-btn">📄 View Statement</button>
@@ -339,6 +339,7 @@ const Dashboard = () => {
                     flex-direction: column;
                     padding: 2rem;
                     border-radius: 24px;
+                    align-self: start;
                 }
 
                 .logo {
@@ -351,10 +352,10 @@ const Dashboard = () => {
                 }
 
                 .nav-links {
-                    flex: 1;
                     display: flex;
                     flex-direction: column;
                     gap: 0.5rem;
+                    margin-bottom: 1.5rem;
                 }
 
                 .nav-item {
@@ -417,6 +418,51 @@ const Dashboard = () => {
                     background: rgba(255,255,255,0.1);
                     color: white;
                     border-color: rgba(255,255,255,0.2);
+                    transform: translateX(5px);
+                }
+
+                .ai-btn {
+                    position: relative;
+                    background: linear-gradient(135deg, rgba(120, 255, 214, 0.15), rgba(168, 255, 120, 0.08));
+                    border: none;
+                    color: #78ffd6;
+                    font-weight: 600;
+                    z-index: 1;
+                    overflow: hidden;
+                }
+
+                .ai-btn::before {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    border-radius: 12px;
+                    padding: 2px;
+                    background: conic-gradient(
+                        from var(--angle, 0deg),
+                        #78ffd6, #a8ff78, #78ffd6, transparent, #78ffd6
+                    );
+                    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                    -webkit-mask-composite: xor;
+                    mask-composite: exclude;
+                    animation: rotateBorder 3s linear infinite;
+                    z-index: -1;
+                }
+
+                @property --angle {
+                    syntax: '<angle>';
+                    initial-value: 0deg;
+                    inherits: false;
+                }
+
+                @keyframes rotateBorder {
+                    to { --angle: 360deg; }
+                }
+
+                .ai-btn:hover {
+                    background: linear-gradient(135deg, rgba(120, 255, 214, 0.25), rgba(168, 255, 120, 0.15));
+                    color: white;
+                    box-shadow: 0 0 20px rgba(120, 255, 214, 0.3);
                     transform: translateX(5px);
                 }
 
