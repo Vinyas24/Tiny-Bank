@@ -45,6 +45,7 @@ const Register = () => {
                                 <span className="stat-label">Support</span>
                             </div>
                         </div>
+                        <div className="bonus-badge">🎁 Get instant <strong>₹100000 bonus</strong> on sign up!</div>
                     </div>
                 </div>
 
@@ -52,7 +53,8 @@ const Register = () => {
                 <div className="auth-form-container">
                     <div className="form-header">
                         <h2 className="title">Create Account</h2>
-                        <p className="subtitle">Enter your details significantly</p>
+                        <p className="subtitle">Enter your details to get started</p>
+                        <div className="role-note">ℹ️ Your account will be created as a <strong>Customer</strong> role.</div>
                     </div>
                     
                     {error && <div className="error-msg">{error}</div>}
@@ -162,6 +164,34 @@ const Register = () => {
                 .input-field { padding: 0.7rem; margin: 0; }
 
                 .link-highlight { color: #78ffd6; font-weight: 600; }
+
+                .bonus-badge {
+                    margin-top: 1.5rem;
+                    background: linear-gradient(135deg, rgba(120, 255, 214, 0.15), rgba(168, 255, 120, 0.1));
+                    border: 1px solid rgba(120, 255, 214, 0.3);
+                    color: #78ffd6;
+                    padding: 0.6rem 1rem;
+                    border-radius: 10px;
+                    font-size: 0.85rem;
+                    animation: bonusPulse 2s ease-in-out infinite;
+                }
+                .bonus-badge strong { color: white; }
+
+                .role-note {
+                    background: rgba(165, 216, 255, 0.1);
+                    border: 1px solid rgba(165, 216, 255, 0.2);
+                    color: #a5d8ff;
+                    padding: 0.5rem 1rem;
+                    border-radius: 10px;
+                    font-size: 0.8rem;
+                    margin-top: 0.5rem;
+                }
+                .role-note strong { color: white; }
+
+                @keyframes bonusPulse {
+                    0%, 100% { box-shadow: 0 0 8px rgba(120, 255, 214, 0.1); }
+                    50% { box-shadow: 0 0 18px rgba(120, 255, 214, 0.3); }
+                }
 
                 @media (max-width: 768px) {
                     .auth-card { flex-direction: column; max-width: 450px; min-height: auto; }

@@ -26,7 +26,7 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (username, password) => {
         const res = await axios.post('/api/user/login', { username, password });
-        setUser({ username: res.data.username, role: res.data.role, balance: res.data.balance });
+        setUser({ username: res.data.username, email: res.data.email, role: res.data.role, balance: res.data.balance });
         return res;
     };
 
@@ -38,7 +38,6 @@ export const AuthProvider = ({ children }) => {
     const logout = async () => {
         // ideally call api to clear cookie
         setUser(null);
-        window.location.href = '/login'; // simple redirect
     };
 
     const value = {

@@ -73,7 +73,7 @@ router.post('/login', async (req, res) => {
 
         res.cookie('token', token, { httpOnly: true, maxAge: 3600000 });
 
-        res.json({ message: 'Login successful', token, role: user.role, username: user.username, balance: user.balance });
+        res.json({ message: 'Login successful', token, role: user.role, username: user.username, email: user.email, balance: user.balance });
 
     } catch (error) {
         console.error(error);

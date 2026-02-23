@@ -18,6 +18,10 @@ const Landing = () => {
                 <div className="hero-content">
                     <h1 className="hero-title">Banking Made <span className="highlight">Simple</span> & <span className="highlight">Beautiful</span>.</h1>
                     <p className="hero-subtitle">Experience the future of finance with TinyBank. Secure, fast, and designed for you.</p>
+                    <div className="bonus-banner">
+                        <span className="bonus-icon">🎁</span>
+                        <span>Sign up now & get an <strong>instant ₹100000 bonus!</strong></span>
+                    </div>
                     <div className="hero-buttons">
                         <Link to="/register" className="btn-primary hero-btn">Open Account</Link>
                         <Link to="/login" className="btn-secondary hero-btn">Sign In</Link>
@@ -90,6 +94,28 @@ const Landing = () => {
                     color: rgba(255,255,255,0.7);
                     margin-bottom: 2.5rem;
                     line-height: 1.6;
+                }
+
+                .bonus-banner {
+                    background: linear-gradient(135deg, rgba(120, 255, 214, 0.15), rgba(168, 255, 120, 0.1));
+                    border: 1px solid rgba(120, 255, 214, 0.3);
+                    color: #78ffd6;
+                    padding: 0.8rem 1.5rem;
+                    border-radius: 12px;
+                    margin-bottom: 2rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.6rem;
+                    font-size: 1rem;
+                    animation: bonusPulse 2s ease-in-out infinite;
+                }
+
+                .bonus-banner strong { color: white; }
+                .bonus-icon { font-size: 1.3rem; }
+
+                @keyframes bonusPulse {
+                    0%, 100% { box-shadow: 0 0 10px rgba(120, 255, 214, 0.1); }
+                    50% { box-shadow: 0 0 20px rgba(120, 255, 214, 0.3); }
                 }
 
                 .hero-buttons { display: flex; gap: 1rem; }

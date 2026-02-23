@@ -31,6 +31,7 @@ const Login = () => {
                         <h2>Secure Access</h2>
                         <p>Manage your finances with confidence using our state-of-the-art security.</p>
                         <div className="visual-icon">🛡️</div>
+                        <div className="bonus-badge">🎁 Get instant <strong>₹100000 bonus</strong> on sign up!</div>
                     </div>
                 </div>
 
@@ -118,6 +119,34 @@ const Login = () => {
                 }
 
                 .link-highlight { color: #78ffd6; font-weight: 600; }
+
+                .bonus-badge {
+                    margin-top: 1.5rem;
+                    background: linear-gradient(135deg, rgba(120, 255, 214, 0.15), rgba(168, 255, 120, 0.1));
+                    border: 1px solid rgba(120, 255, 214, 0.3);
+                    color: #78ffd6;
+                    padding: 0.6rem 1rem;
+                    border-radius: 10px;
+                    font-size: 0.85rem;
+                    animation: bonusPulse 2s ease-in-out infinite;
+                }
+                .bonus-badge strong { color: white; }
+
+                .bonus-note {
+                    background: linear-gradient(135deg, rgba(120, 255, 214, 0.1), rgba(168, 255, 120, 0.06));
+                    border: 1px solid rgba(120, 255, 214, 0.2);
+                    color: #78ffd6;
+                    padding: 0.6rem 1rem;
+                    border-radius: 10px;
+                    font-size: 0.85rem;
+                    margin-bottom: 1.5rem;
+                }
+                .bonus-note strong { color: white; }
+
+                @keyframes bonusPulse {
+                    0%, 100% { box-shadow: 0 0 8px rgba(120, 255, 214, 0.1); }
+                    50% { box-shadow: 0 0 18px rgba(120, 255, 214, 0.3); }
+                }
 
                 @media (max-width: 768px) {
                     .auth-card { flex-direction: column; max-width: 450px; min-height: auto; }
